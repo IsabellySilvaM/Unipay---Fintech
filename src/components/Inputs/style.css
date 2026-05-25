@@ -1,0 +1,64 @@
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    label {
+        font-size: 18px;
+        font-weight: 500;
+    }
+
+    .input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .input-icon {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--neutral-icn);
+        font-size: 24px;
+        pointer-events: none;
+    }
+
+    .has-icon.icon-left .input-icon {
+        left: 12px;
+    }
+
+    .has-icon.icon-right .input-icon {
+        right: 12px;
+    }
+
+    .has-icon.icon-left input {
+        padding-left: 40px;
+    }
+
+    .has-icon.icon-right input {
+        padding-right: 40px;
+    }
+
+    input {
+        width: 100%;
+        font-family: var(--font-poppins), sans-serif;
+        padding: 12px;
+        border: 1px solid var(--details-br);
+        border-radius: 8px;
+        color: var(--default-txt);
+        font-size: 18px;
+    }
+
+    input:focus {
+        outline: none;
+        border: 1px solid var(--primary-clr);
+    }
+
+    input::placeholder {
+        font-family: var(--font-poppins), sans-serif;
+        font-size: 18px;
+        font-weight: 400;
+        color: var(--label-txt);
+    }
+}

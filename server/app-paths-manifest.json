@@ -1,0 +1,11 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/campanhas/[id]/page": "app/campanhas/[id]/page.js",
+  "/campanhas/nova/page": "app/campanhas/nova/page.js",
+  "/campanhas/page": "app/campanhas/page.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/login/page": "app/login/page.js",
+  "/page": "app/page.js",
+  "/recebedor/page": "app/recebedor/page.js"
+}

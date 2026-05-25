@@ -1,0 +1,42 @@
+.campanha-detalhe-page {
+  margin: 0 auto;
+  padding: 24px;
+  max-width: 360px;
+}
+
+.campanha-detalhe-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 16px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 16px;
+  color: var(--default-txt);
+  cursor: pointer;
+}
+
+.campanha-detalhe-voltar:hover {
+  color: var(--headline-txt);
+}
+
+.campanha-detalhe-erro {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--error-txt);
+}
+
+.campanha-detalhe-descricao {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--default-txt);
+}
+
+.campanha-detalhe-datas {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--label-txt);
+}

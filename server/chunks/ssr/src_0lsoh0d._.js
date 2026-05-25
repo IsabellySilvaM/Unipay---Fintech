@@ -1,0 +1,3 @@
+module.exports=[16451,60526,a=>{"use strict";var b=a.i(87924);a.s(["default",0,function(){return(0,b.jsx)("main",{className:"page-loading",children:(0,b.jsx)("p",{children:"Carregando..."})})}],16451);var c=a.i(72131),d=a.i(50944),e=a.i(26899);a.s(["useRequireAuth",0,function(){let a=(0,d.useRouter)(),[b,f]=(0,c.useState)(!1);return(0,c.useEffect)(()=>{(0,e.getUsuario)()?f(!0):a.replace("/login")},[a]),b}],60526)},40777,a=>{"use strict";var b=a.i(87924),c=a.i(16451),d=a.i(60526);a.s(["default",0,function(){return(0,d.useRequireAuth)()?(0,b.jsxs)("main",{className:"page-content",children:[(0,b.jsx)("h1",{children:"Início"}),(0,b.jsx)("p",{children:"Explore as campanhas disponíveis para apoiar."})]}):(0,b.jsx)(c.default,{})}])}];
+
+//# sourceMappingURL=src_0lsoh0d._.js.map
