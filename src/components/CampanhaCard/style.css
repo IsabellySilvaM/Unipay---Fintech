@@ -1,0 +1,123 @@
+.campanha-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.campanha-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: 8px;
+  border: 12px solid var(--default-fl);
+  background-color: var(--default-fl);
+  overflow: hidden;
+
+}
+
+.campanha-card-capa {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.campanha-card-imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.campanha-card-imagem-placeholder {
+  background: linear-gradient(
+    135deg,
+    var(--details-fl) 0%,
+    var(--disable-fl) 100%
+  );
+}
+
+.campanha-card-coracao {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: rgba(250, 250, 250, 0.92);
+  color: var(--tertiary-clr);
+  font-size: 14px;
+}
+
+.campanha-card-cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+
+  p{
+    font-size: 18px;
+  }
+}
+
+.campanha-card-titulo {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--headline-txt);
+}
+
+.campanha-card-status {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.campanha-card-status--ativa {
+  background-color: var(--green-100);
+  color: var(--success-txt);
+}
+
+.campanha-card-status--encerrada {
+  background-color: var(--pink-100);
+  color: var(--pink-600);
+}
+
+.campanha-card-valores {
+  margin: 8px 12px 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.campanha-card-arrecadado {
+  font-weight: 600;
+  color: var(--success-txt);
+}
+
+.campanha-card-meta {
+  color: var(--label-txt);
+}
+
+.campanha-card-progresso {
+  height: 6px;
+  margin: 12px;
+  border-radius: 999px;
+  background-color: var(--details-fl);
+  overflow: hidden;
+}
+
+.campanha-card-progresso-preenchido {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--primary-clr);
+  transition: width 0.3s ease;
+}

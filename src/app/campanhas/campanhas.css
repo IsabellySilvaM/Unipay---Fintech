@@ -1,0 +1,42 @@
+.campanhas-page {
+  margin: 0 auto;
+  padding: clamp(16px, 24px, 32px);
+}
+
+.campanhas-page h1 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--headline-txt);
+  margin-bottom: 8px;
+}
+
+.campanhas-page-descricao {
+  font-size: 16px;
+  color: var(--label-txt);
+  margin-bottom: 24px;
+}
+
+.campanhas-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  justify-items: center;
+}
+
+.campanhas-vazio {
+  padding: 32px;
+  border: 1px dashed var(--details-br);
+  border-radius: 12px;
+  text-align: center;
+  color: var(--default-txt);
+}
+
+.campanhas-erro {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--error-txt);
+}
+
+.campanhas-acoes-topo {
+  margin-bottom: 20px;
+}

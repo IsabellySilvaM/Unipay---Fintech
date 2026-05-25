@@ -1,0 +1,229 @@
+.nova-campanha-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: clamp(16px, 24px, 32px);
+
+}
+
+.nova-campanha-header{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  h1{
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--headline-txt);
+  }
+
+  p{
+    color: var(--default-txt);
+    font-size: 18px;
+  }
+
+}
+
+.nova-campanha-container{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nova-campanha-card {
+  width: 40%;
+  height: auto;
+  padding: 24px;
+  border: 1px solid var(--details-br);
+  border-radius: 8px;
+  background-color: var(--default-fl);
+}
+
+.nova-campanha-voltar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 12px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--headline-txt);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.nova-campanha-voltar:hover {
+  opacity: 0.75;
+}
+
+.nova-campanha-titulo {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--headline-txt);
+}
+
+.nova-campanha-divisor {
+  margin: 16px 0 16px;
+  border-top: 1px solid var(--details-br);
+}
+
+.nova-campanha-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.nova-campanha-form .input-group input,
+.nova-campanha-form .select-field,
+.nova-campanha-form .textarea-field {
+  font-size: 16px;
+}
+
+.nova-campanha-ajuda {
+  margin: -16px 0 0;
+  font-size: 13px;
+  color: var(--label-txt);
+}
+
+.nova-campanha-upload-preview-wrap {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--details-br);
+}
+
+.nova-campanha-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nova-campanha-upload-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--headline-txt);
+}
+
+.nova-campanha-upload-area {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+  padding: 24px;
+  border: 2px dashed var(--details-br);
+  border-radius: 8px;
+  background-color: var(--default-fl);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+button.nova-campanha-upload-area {
+  width: 100%;
+  margin: 0;
+  font-family: inherit;
+}
+
+.nova-campanha-upload-area:hover {
+  border-color: var(--default-br);
+}
+
+.nova-campanha-upload-area.tem-imagem {
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  background: transparent;
+}
+
+.nova-campanha-upload-area.tem-imagem:hover .nova-campanha-upload-remover {
+  background-color: rgba(23, 26, 29, 0.65);
+}
+
+.nova-campanha-upload-remover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(23, 26, 29, 0.45);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--white-txt);
+  pointer-events: none;
+}
+
+.nova-campanha-upload-area input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.nova-campanha-upload-placeholder {
+  font-size: 16px;
+  color: var(--label-txt);
+  pointer-events: none;
+}
+
+.nova-campanha-upload-preview {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.nova-campanha-acoes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.nova-campanha-cancelar {
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--default-txt);
+  cursor: pointer;
+}
+
+.nova-campanha-cancelar:hover {
+  color: var(--headline-txt);
+}
+
+.nova-campanha-bloqueio {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px;
+  border: 1px solid var(--details-br);
+  border-radius: 12px;
+  background-color: var(--default-fl);
+}
+
+.nova-campanha-bloqueio h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--headline-txt);
+  margin-bottom: 8px;
+}
+
+.nova-campanha-bloqueio p {
+  font-size: 16px;
+  color: var(--default-txt);
+  margin-bottom: 20px;
+}
+
+.nova-campanha-erro {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--error-txt);
+  text-align: center;
+}

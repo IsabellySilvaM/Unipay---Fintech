@@ -1,0 +1,79 @@
+.btn {
+    font-family: var(--font-poppins), sans-serif;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 20px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+
+/* Button primary */
+.btn-primary {
+    width: 100%;
+    background-color: var(--primary-clr);
+    color: var(--white-txt);
+}
+
+.btn-primary:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+/* Button secondary */
+
+.btn-secondary {
+    width: 100%;
+    color: var(--primary-clr);
+    border: 1px solid var(--primary-clr);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+/* Button disabled */
+.btn:disabled {
+    width: 100%;
+    color: var(--disable-txt);
+    background-color: var(--disable-fl);
+    cursor: not-allowed;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* Button outile */
+.btn-outline {
+    width: 100%;
+    background-color: transparent;
+    color: var(--default-txt);
+}
+
+.btn-outline:hover:not(:disabled){
+    opacity: 0.9;
+    background-color: var(--details-fl);
+}
+
+
+
+/* Button error */
+.btn-danger {
+    width: 100%;
+    background-color: var(--error-fl);
+    color: var (--white-txt);
+}
+
+.btn-danger-outline {
+    width: 100%;
+    background-color: transparent;
+    color: var (--error-txt);
+    border: 1px solid var(--error-br);
+}
+
+/*
+.btn-outline:hover:not(:disabled) {
+    background-color: var(--blue-200);
+}

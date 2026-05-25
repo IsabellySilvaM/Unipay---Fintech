@@ -1,0 +1,106 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: var(--body-fl);
+}
+:root{
+
+    /* Color-primitive */
+
+    /* Fill */
+    --body-fl: #EEEEEE;
+    --default-fl: #FAFAFA;
+    --details-fl: #f0f0f0;
+    --disable-fl: #E8E8E8;
+    --success-fl: #008E3B;
+    --error-fl: #D10000;
+
+    /* Texto */
+    --headline-txt: #171A1D;
+    --default-txt: #4B4B4B;
+    --label-txt: #A2A2A2;
+    --disable-txt: #858585;
+    --white-txt: #FAFAFA;
+    --success-txt: #008E3B;
+    --error-txt: #D10000;
+
+    /* Icon */
+    --primary-icn: #171A1D;
+    --secondary-icn: #4B4B4B;
+    --neutral-icn: #A2A2A2;
+    --disable-icn: #858585;
+    --white-icn: #FAFAFA;
+    --success-icn: #008E3B;
+    --error-icn: #D10000;
+
+    /* Border */
+    --default-br: #A2A2A2;
+    --details-br: #dddddd;
+    --white-br: #FAFAFA;
+    --error-br: #D10000;
+
+    /*Color-semantic*/
+
+    /* Color mark */
+    --primary-clr: #0F4C5C;
+    --secondary-clr: #A3B72F;
+    --tertiary-clr: #FF5C8A;
+
+    /* Blue */
+    --blue-100: #D6E4F2;
+    --blue-200: #AFC8E1;
+    --blue-300: #81A9CD;
+    --blue-400: #538AB9;
+    --blue-500: #2B6CB0;
+    --blue-600: #244F85;
+    --blue-700: #1C395E;
+
+    /* Green */
+    --green-100: #DDF1E6;
+    --green-200: #BEE4CF;
+    --green-300: #9BCFAF;
+    --green-400: #7FBE9A;
+    --green-500: #6DAF88;
+    --green-600: #518A6A;
+    --green-700: #3A654E;
+
+    /* Brown */
+    --brown-100: #F6E9DF;
+    --brown-200: #E9D3C1;
+    --brown-300: #DDBC9F;
+    --brown-400: #D3AB8C;
+    --brown-500: #CFA07B;
+    --brown-600: #A8795B;
+    --brown-700: #825B45;
+
+    /* Pink */
+    --pink-100: #FFE0EE;
+    --pink-200: #FFB3D3;
+    --pink-300: #FF86BA;
+    --pink-400: #FF5AA7;
+    --pink-500: #FF4CA2;
+    --pink-600: #D63E86;
+    --pink-700: #A8306A;
+
+    /* Purple */
+    --purple-100: #F0E6FF;
+    --purple-200: #D7BAFF;
+    --purple-300: #BC8EFF;
+    --purple-400: #A162F9;
+    --purple-500: #8A29E6;
+    --purple-600: #6C1EB4;
+    --purple-700: #4F1581;
+
+    /* Yellow */
+    --yellow-100: #FFF4DF;
+    --yellow-200: #FFE4B3;
+    --yellow-300: #FFD380;
+    --yellow-400: #FFC14D;
+    --yellow-500: #FFC24C;
+    --yellow-600: #D6A03D;
+    --yellow-700: #A87C30;
+}
