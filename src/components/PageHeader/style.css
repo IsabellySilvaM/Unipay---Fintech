@@ -1,0 +1,42 @@
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.page-header-texto h1 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--headline-txt);
+  margin-bottom: 8px;
+}
+
+.page-header-texto p {
+  font-size: 16px;
+  color: var(--default-txt);
+  max-width: 720px;
+}
+
+.page-header-acao {
+  flex-shrink: 0;
+}
+
+.page-header-acao .btn-primary {
+  height: 40px;
+  font-size: 16px;
+  text-align: center;
+  width: auto;
+}
+
+@media (max-width: 480px) {
+  .page-header-acao {
+    width: 100%;
+  }
+
+  .page-header-acao .btn-primary {
+    width: 100%;
+  }
+}

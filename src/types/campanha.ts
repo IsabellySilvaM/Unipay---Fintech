@@ -11,8 +11,12 @@ export type Campanha = {
   capaUrl?: string
   /** true = em andamento | false = encerrada */
   status: boolean
+  apoiadores?: number
+  visualizacoes?: number
+  curtidas?: number
 }
 
+/** @deprecated Use labelStatusCampanhaUi + obterStatusCampanhaUi em utils/campanhaStatus */
 export function labelStatusCampanha(status: boolean): string {
   return status ? "Em andamento" : "Encerrada"
 }

@@ -1,9 +1,6 @@
+/* Padding e centralização vêm de .form-page (form-page.css) */
 .nova-campanha-page {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: clamp(16px, 24px, 32px);
-
+  gap: 0;
 }
 
 .nova-campanha-header{
@@ -23,14 +20,25 @@
 
 }
 
-.nova-campanha-container{
-  display: flex;
-  justify-content: center;
-  align-items: center;
+/* --------------------------------------------------------------------------
+   Layout principal da página:
+   - Desktop: painel de dicas à esquerda + card do formulário à direita
+   - Tablet/celular: empilha (dicas em cima, formulário embaixo)
+   -------------------------------------------------------------------------- */
+.nova-campanha-layout{
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.nova-campanha-formulario{
+  min-width: 0;
 }
 
 .nova-campanha-card {
-  width: 40%;
+  /* O card agora ocupa a coluna do layout (sem largura fixa) */
+  width: 100%;
   height: auto;
   padding: 24px;
   border: 1px solid var(--details-br);
@@ -38,31 +46,41 @@
   background-color: var(--default-fl);
 }
 
-.nova-campanha-voltar {
-  display: flex;
+.nova-campanha-voltar,
+.form-page-voltar {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
+  gap: 6px;
+  min-width: 32px;
   height: 32px;
-  margin-bottom: 12px;
+  margin-bottom: 0;
   padding: 0;
   border: none;
   background: transparent;
   color: var(--headline-txt);
   font-size: 22px;
+  line-height: 1;
   cursor: pointer;
 }
 
-.nova-campanha-voltar:hover {
+.nova-campanha-voltar:hover,
+.form-page-voltar:hover {
   opacity: 0.75;
 }
 
 .nova-campanha-titulo {
+  flex: 1;
+  margin: 0;
   font-size: 20px;
   font-weight: 500;
   line-height: 1.35;
   text-align: left;
   color: var(--headline-txt);
+}
+
+.form-card-header + .nova-campanha-etapa {
+  margin-top: 4px;
 }
 
 .nova-campanha-divisor {
@@ -76,6 +94,25 @@
   gap: 24px;
 }
 
+/* Etapa 1: datas de início e término lado a lado */
+.nova-campanha-datas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.nova-campanha-etapa {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--label-txt);
+}
+
+@media (max-width: 480px) {
+  .nova-campanha-datas {
+    grid-template-columns: 1fr;
+  }
+}
+
 .nova-campanha-form .input-group input,
 .nova-campanha-form .select-field,
 .nova-campanha-form .textarea-field {
@@ -83,9 +120,107 @@
 }
 
 .nova-campanha-ajuda {
+  /* Texto de apoio sempre abaixo do campo anterior */
   margin: -16px 0 0;
   font-size: 13px;
   color: var(--label-txt);
+}
+
+/* --------------------------------------------------------------------------
+   Painel de dicas (lado esquerdo)
+   -------------------------------------------------------------------------- */
+.nova-campanha-dicas{
+  padding: 20px;
+  border: 1px solid var(--details-br);
+  border-radius: 12px;
+  background-color: #F6FBF8; /* leve tom esverdeado como no mock */
+}
+
+.nova-campanha-dicas-topo{
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.nova-campanha-dicas-icone{
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background-color: var(--green-100);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.nova-campanha-dicas-titulo{
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--headline-txt);
+  margin-bottom: 6px;
+}
+
+.nova-campanha-dicas-texto{
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--default-txt);
+}
+
+.nova-campanha-dicas-divisor{
+  margin: 16px 0;
+  border-top: 1px solid var(--details-br);
+}
+
+.nova-campanha-dicas-lista{
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--default-txt);
+  font-size: 13px;
+}
+
+/* Ilustração simples (placeholder), sem depender de assets externos */
+.nova-campanha-dicas-ilustracao{
+  margin-top: 18px;
+  height: 140px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 30% 40%, var(--green-100) 0%, transparent 55%),
+              radial-gradient(circle at 70% 60%, var(--blue-100) 0%, transparent 55%),
+              linear-gradient(135deg, #ffffff 0%, #eef7f2 100%);
+  border: 1px dashed var(--details-br);
+}
+
+/* --------------------------------------------------------------------------
+   Responsividade
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px){
+  /* Tablet: empilha painel + formulário */
+  .nova-campanha-layout{
+    grid-template-columns: 1fr;
+  }
+
+  .nova-campanha-card{
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px){
+  /* Celular: reduz paddings e permite botões ocuparem a largura */
+  .nova-campanha-page{
+    padding: 16px;
+  }
+
+  .nova-campanha-card{
+    padding: 16px;
+  }
+
+  .nova-campanha-acoes{
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
 
 .nova-campanha-upload-preview-wrap {

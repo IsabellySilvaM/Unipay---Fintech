@@ -65,39 +65,10 @@ export default function Navbar() {
     // Links do menu
 
     const items: NavItemInterface[] = [
-
-        {
-
-            url: "/",
-
-            label: "Início"
-
-        },
-
-        {
-
-            url: "/recebedor",
-
-            label: "Seja recebedor"
-
-        },
-
-        {
-
-            url: "/campanhas/nova",
-
-            label: "Criar campanha"
-
-        },
-
-        {
-
-            url: "/campanhas",
-
-            label: "Minhas campanhas"
-
-        },
-
+        { url: "/", label: "Início" },
+        { url: "/recebedor", label: "Recebedor" },
+        { url: "/chave-pix", label: "Chave Pix" },
+        { url: "/campanhas", label: "Minhas campanhas" },
     ]
 
 
@@ -136,7 +107,12 @@ export default function Navbar() {
 
                             label={item.label}
 
-                            isActive={pathname === item.url}
+                            isActive={
+                              item.url === "/"
+                                ? pathname === "/"
+                                : pathname === item.url ||
+                                  pathname.startsWith(`${item.url}/`)
+                            }
 
                         />
 

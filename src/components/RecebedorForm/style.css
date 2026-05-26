@@ -1,0 +1,33 @@
+.recebedor-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.recebedor-form-readonly {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  opacity: 0.85;
+}
+
+.recebedor-form-erro {
+  margin: 0;
+  font-size: 14px;
+  color: var(--error-txt);
+}
+
+.recebedor-form-acoes {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+}
+
+@media (max-width: 480px) {
+  .recebedor-form-acoes {
+    flex-direction: column;
+  }
+}

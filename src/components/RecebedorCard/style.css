@@ -1,0 +1,54 @@
+.recebedor-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.recebedor-card {
+  position: relative;
+  padding: 20px;
+  border: 1px solid var(--details-br);
+  border-radius: 8px;
+  background-color: var(--default-fl);
+  transition: border-color 0.2s ease;
+}
+
+.recebedor-card-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.recebedor-card:hover {
+  border-color: var(--primary-clr);
+}
+
+.recebedor-card-badge {
+  display: inline-block;
+  align-self: center;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  background-color: var(--green-100);
+  color: var(--success-txt);
+}
+
+.recebedor-card-titulo {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--headline-txt);
+}
+
+.recebedor-card-tipo {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: var(--default-txt);
+}
+
+.recebedor-card-documento {
+  margin: 0;
+  font-size: 14px;
+  color: var(--label-txt);
+}

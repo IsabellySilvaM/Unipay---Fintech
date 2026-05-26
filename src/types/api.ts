@@ -58,6 +58,19 @@ export type CriarRecebedorRequest = {
   cnpj?: string
 }
 
+/** Body do PUT /recebedores/{id} — não altera idUsuario */
+export type AtualizarRecebedorRequest = {
+  tipoRecebedor: "PF" | "PJ"
+  nomeFantasia?: string
+  razaoSocial?: string
+  cnpj?: string
+}
+
+export type AtualizarChavePixRequest = {
+  tipoChavePix: ChavePixApi["tipoChavePix"]
+  chaveValor: string
+}
+
 export type CriarChavePixRequest = {
   idRecebedor: number
   tipoChavePix: ChavePixApi["tipoChavePix"]
