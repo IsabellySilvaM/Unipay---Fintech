@@ -1,0 +1,129 @@
+/**
+ * Layout das telas de formulário (criar/editar).
+ * Título + card do form ficam centralizados no meio da viewport.
+ */
+
+.form-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100dvh - 72px);
+  padding: clamp(16px, 24px, 32px);
+  box-sizing: border-box;
+}
+
+.form-page-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+  max-width: 640px;
+}
+
+/* Criar campanha: coluna um pouco mais larga (dicas + formulário) */
+.form-page-inner--campanha {
+  max-width: 560px;
+}
+
+.form-page .page-header {
+  margin-bottom: 0;
+}
+
+.form-page .page-header-texto {
+  text-align: left;
+}
+
+.form-page .page-header-texto h1,
+.form-page .page-header-texto p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.form-page .page-header-acao {
+  display: none;
+}
+
+/* Card único de formulário / visualização (centralizado) */
+.form-page-card,
+.form-page .recebedor-form-card,
+.form-page .recebedor-detalhe-card,
+.form-page .chave-pix-form-card,
+.form-page .chave-pix-detalhe-card,
+.form-page .nova-campanha-card,
+.form-page .campanha-detalhe-card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--details-br);
+  border-radius: 12px;
+  background-color: var(--default-fl);
+  box-sizing: border-box;
+}
+
+/* Voltar + título na mesma linha (dentro do card) */
+.form-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.form-card-header-texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.form-card-header-texto h1,
+.form-card-header-texto h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--headline-txt);
+}
+
+.form-card-header-texto p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--label-txt);
+}
+
+.form-card-header .nova-campanha-voltar,
+.form-card-header .form-page-voltar {
+  flex-shrink: 0;
+  margin-bottom: 0;
+}
+
+/* Voltar acima do card (legado — preferir .form-card-header) */
+.form-page > .form-page-inner > .form-page-voltar,
+.form-page > .form-page-inner > .nova-campanha-voltar {
+  align-self: flex-start;
+  margin-bottom: -8px;
+}
+
+/* Campanha nova: dicas acima do form, tudo na coluna central */
+.form-page .nova-campanha-dicas {
+  width: 100%;
+}
+
+.form-page .nova-campanha-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.form-page .nova-campanha-formulario {
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .form-page {
+    min-height: auto;
+    justify-content: flex-start;
+    padding-top: 24px;
+  }
+}

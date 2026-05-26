@@ -38,15 +38,28 @@ function salvarCampanhaMock(idUsuario: number, campanha: Campanha): void {
 }
 
 export async function listarCampanhasDoUsuario(
-  idUsuario: number
+  idUsuario: number,
+  /** Opcional: quando o back aceitar, ex. GET /campanhas?idUsuario=1&busca=termo */
+  busca?: string
 ): Promise<Campanha[]> {
   if (USE_MOCK) {
-    return listarCampanhasMock(idUsuario)
+    const lista = listarCampanhasMock(idUsuario)
+    if (!busca?.trim()) return lista
+
+    const termo = busca.trim().toLowerCase()
+    return lista.filter(
+      (c) =>
+        c.nome.toLowerCase().includes(termo) ||
+        (c.descricao ?? "").toLowerCase().includes(termo)
+    )
   }
 
-  const lista = await fetchApi<CampanhaApi[]>(
-    `/campanhas?idUsuario=${idUsuario}`
-  )
+  const params = new URLSearchParams({ idUsuario: String(idUsuario) })
+  if (busca?.trim()) {
+    params.set("busca", busca.trim())
+  }
+
+  const lista = await fetchApi<CampanhaApi[]>(`/campanhas?${params.toString()}`)
   return lista.map(mapCampanha)
 }
 
@@ -105,6 +118,28 @@ export async function criarCampanha(
   return mapCampanha(api)
 }
 
+function atualizarCampanhaMock(
+  idUsuario: number,
+  id: number,
+  dados: {
+    nome: string
+    descricao?: string
+    valorMeta: number
+    dataInicio: string
+    dataFim: string
+    capaUrl?: string
+    status: boolean
+  }
+): Campanha {
+  const lista = listarCampanhasMock(idUsuario)
+  const idx = lista.findIndex((c) => c.id === id)
+  if (idx === -1) throw new Error("Campanha não encontrada.")
+  const atualizada: Campanha = { ...lista[idx], ...dados }
+  lista[idx] = atualizada
+  localStorage.setItem(chaveCampanhasUsuario(idUsuario), JSON.stringify(lista))
+  return atualizada
+}
+
 export async function atualizarCampanha(
   id: number,
   dados: {
@@ -117,6 +152,12 @@ export async function atualizarCampanha(
     status: boolean
   }
 ): Promise<Campanha> {
+  if (USE_MOCK) {
+    const usuario = getUsuario()
+    if (!usuario) throw new Error("Usuário não autenticado.")
+    return atualizarCampanhaMock(usuario.id, id, dados)
+  }
+
   const api = await fetchApi<CampanhaApi>(`/campanhas/${id}`, {
     method: "PUT",
     body: JSON.stringify(dados),
@@ -125,6 +166,14 @@ export async function atualizarCampanha(
 }
 
 export async function excluirCampanha(id: number): Promise<void> {
+  if (USE_MOCK) {
+    const usuario = getUsuario()
+    if (!usuario) throw new Error("Usuário não autenticado.")
+    const lista = listarCampanhasMock(usuario.id).filter((c) => c.id !== id)
+    localStorage.setItem(chaveCampanhasUsuario(usuario.id), JSON.stringify(lista))
+    return
+  }
+
   return fetchApi<void>(`/campanhas/${id}`, {
     method: "DELETE",
   })

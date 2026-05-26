@@ -1,0 +1,24 @@
+.chave-pix-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.chave-pix-form-erro {
+  margin: 0;
+  font-size: 14px;
+  color: var(--error-txt);
+}
+
+.chave-pix-form-acoes {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+  .chave-pix-form-acoes {
+    flex-direction: column;
+  }
+}

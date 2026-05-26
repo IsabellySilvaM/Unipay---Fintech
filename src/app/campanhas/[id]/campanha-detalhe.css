@@ -1,42 +1,100 @@
-.campanha-detalhe-page {
-  margin: 0 auto;
-  padding: 24px;
-  max-width: 360px;
-}
-
-.campanha-detalhe-voltar {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-bottom: 16px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  font-family: var(--font-poppins), sans-serif;
-  font-size: 16px;
-  color: var(--default-txt);
-  cursor: pointer;
-}
-
-.campanha-detalhe-voltar:hover {
+.campanha-detalhe-header h1 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
   color: var(--headline-txt);
 }
 
-.campanha-detalhe-erro {
-  font-size: 14px;
+.campanha-detalhe-header .campanha-detalhe-status {
+  flex-shrink: 0;
+  margin-bottom: 20px;
+}
+
+.campanha-detalhe-status {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
   font-weight: 500;
-  color: var(--error-txt);
 }
 
-.campanha-detalhe-descricao {
-  margin-top: 16px;
+.campanha-detalhe-status--em_andamento {
+  background-color: var(--green-100);
+  color: var(--success-txt);
+}
+
+.campanha-detalhe-status--encerrada {
+  background-color: var(--brown-100);
+  color: var(--brown-700);
+}
+
+.campanha-detalhe-status--concluida {
+  background-color: var(--blue-100);
+  color: var(--blue-600);
+}
+
+.campanha-detalhe-progresso {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.campanha-detalhe-progresso-barra {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--details-fl);
+  overflow: hidden;
+}
+
+.campanha-detalhe-progresso-barra span {
+  display: block;
+  height: 100%;
+  background-color: var(--success-fl);
+  border-radius: 999px;
+}
+
+.campanha-detalhe-valores {
   font-size: 16px;
-  line-height: 1.5;
   color: var(--default-txt);
+  margin-bottom: 24px;
 }
 
-.campanha-detalhe-datas {
-  margin-top: 12px;
-  font-size: 14px;
+.campanha-detalhe-valores strong {
+  color: var(--success-txt);
+}
+
+.campanha-detalhe-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.campanha-detalhe-lista dt {
+  font-size: 13px;
   color: var(--label-txt);
+  margin-bottom: 4px;
+}
+
+.campanha-detalhe-lista dd {
+  font-size: 16px;
+  color: var(--headline-txt);
+}
+
+.campanha-detalhe-acoes {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.campanha-editar-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--default-txt);
+  cursor: pointer;
 }

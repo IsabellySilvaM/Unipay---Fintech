@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./global.css";
+import "./form-page.css";
 import AppShell from "@/components/AppShell";
 
 const poppins = Poppins({

@@ -27,7 +27,6 @@ Controller responsável pelo cadastro do **usuário como recebedor** (PF ou PJ).
     "email": "maria@exemplo.com",
     "cpf": "12345678901",
     "senha": "minhasenha",
-    "dataCadastro": "2026-05-25"
   },
   "tipoRecebedor": "PJ",
   "nomeFantasia": "Loja da Maria",

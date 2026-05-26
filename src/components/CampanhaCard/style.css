@@ -1,25 +1,37 @@
+/* ==========================================================================
+   CampanhaCard — estilos do card de campanha (layout do mockup)
+   Estrutura: link wrapper → card → capa → corpo → rodapé
+   ========================================================================== */
+
+/* Wrapper do Link: largura total da célula do grid para todos os cards ficarem iguais */
 .campanha-card-link {
   display: block;
+  width: 100%;
   text-decoration: none;
   color: inherit;
 }
 
+/* Container principal do card */
 .campanha-card {
   display: flex;
   flex-direction: column;
   width: 100%;
-  border-radius: 8px;
+  height: 100%;
   border: 12px solid var(--default-fl);
+  border-radius: 8px;
   background-color: var(--default-fl);
   overflow: hidden;
-
 }
 
+/* --------------------------------------------------------------------------
+   Capa — caixa fixa 4:3; imagem e placeholder preenchem o mesmo espaço
+   -------------------------------------------------------------------------- */
 .campanha-card-capa {
   position: relative;
   width: 100%;
+  flex-shrink: 0;
   aspect-ratio: 4 / 3;
-  border-radius: 4px;
+  border-radius: 8px;
   overflow: hidden;
 }
 
@@ -30,85 +42,94 @@
 }
 
 .campanha-card-imagem-placeholder {
-  background: linear-gradient(
-    135deg,
-    var(--details-fl) 0%,
-    var(--disable-fl) 100%
-  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background-color: var(--details-fl);
+}
+
+.campanha-card-status {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .campanha-card-coracao {
   position: absolute;
   top: 10px;
   right: 10px;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
+  font-size: 18px;
   background-color: rgba(250, 250, 250, 0.92);
   color: var(--tertiary-clr);
-  font-size: 14px;
 }
 
-.campanha-card-cabecalho {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 12px;
-
-  p{
-    font-size: 18px;
-  }
+.campanha-card-placeholder-icone {
+  font-size: 40px;
+  color: var(--neutral-icn);
+  opacity: 0.65;
 }
 
-.campanha-card-titulo {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--headline-txt);
-}
-
-.campanha-card-status {
-  flex-shrink: 0;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 11px;
+.campanha-card-placeholder-texto {
+  font-size: 12px;
   font-weight: 500;
-  white-space: nowrap;
+  color: var(--label-txt);
+  letter-spacing: 0.02em;
 }
+
 
 .campanha-card-status--ativa {
-  background-color: var(--green-100);
+  background-color: var(--default-fl);
   color: var(--success-txt);
 }
 
 .campanha-card-status--encerrada {
-  background-color: var(--pink-100);
-  color: var(--pink-600);
+  background-color: var(--error-fl);
+  color: var(--error-txt);
 }
 
-.campanha-card-valores {
-  margin: 8px 12px 0;
-  font-size: 14px;
-  line-height: 1.4;
+
+/* --------------------------------------------------------------------------
+   Corpo — título, descrição, barra de progresso e estatísticas
+   -------------------------------------------------------------------------- */
+.campanha-card-corpo {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: 12px;
+  padding: 8px;
 }
 
-.campanha-card-arrecadado {
+.campanha-card-titulo {
+  margin: 0;
+  font-size: 18px;
   font-weight: 600;
-  color: var(--success-txt);
+  color: var(--headline-txt);
 }
 
-.campanha-card-meta {
-  color: var(--label-txt);
+/* Linha flex: barra ocupa o espaço restante + % fixo à direita */
+.campanha-card-progresso-linha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .campanha-card-progresso {
+  flex: 1;
   height: 6px;
-  margin: 12px;
   border-radius: 999px;
   background-color: var(--details-fl);
   overflow: hidden;
@@ -118,6 +139,57 @@
   display: block;
   height: 100%;
   border-radius: 999px;
-  background-color: var(--primary-clr);
+  background-color: var(--success-fl);
   transition: width 0.3s ease;
+}
+
+.campanha-card-progresso-pct {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--default-txt);
+}
+
+/* Grid 3 colunas com divisores verticais entre arrecadado / meta / apoiadores */
+.campanha-card-stats {
+  display: flex;
+  flex-direction: row;
+  align-items: left;
+  justify-content: left;
+  gap: 6px;
+}
+
+.campanha-card-stat {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+}
+
+
+.campanha-card-stat-valor {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--label-txt);
+}
+
+/* Valor "arrecadado" em verde, conforme o design */
+.campanha-card-stat-valor--destaque {
+  color: var(--primary-clr);
+}
+
+.campanha-card-stat-label {
+  font-size: 14px;
+  color: var(--label-txt);
+}
+
+.campanha-card-menu:hover {
+  color: var(--default-txt);
+}
+
+/* Dentro de um Link, o menu não recebe clique (só navega o card) */
+.campanha-card-link .campanha-card-menu {
+  pointer-events: none;
 }

@@ -1,0 +1,48 @@
+.recebedor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.recebedor-detalhe-card h1 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.recebedor-detalhe-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0 24px;
+}
+
+.recebedor-detalhe-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.recebedor-detalhe-item span {
+  font-size: 13px;
+  color: var(--label-txt);
+}
+
+.recebedor-detalhe-item strong {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--default-txt);
+}
+
+.recebedor-detalhe-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Estilos do card em telas de listagem/detalhe; em .form-page ver form-page.css */
+.recebedor-form-card {
+  padding: 24px;
+  border: 1px solid var(--details-br);
+  border-radius: 12px;
+  background-color: var(--default-fl);
+}

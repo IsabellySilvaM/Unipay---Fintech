@@ -3,6 +3,9 @@
     flex-direction: column;
     gap: 8px;
 
+    /* Garante que o grupo respeite a largura do container (evita overflow no inspector) */
+    width: 100%;
+
     label {
         font-size: 18px;
         font-weight: 500;
@@ -12,6 +15,8 @@
         position: relative;
         display: flex;
         align-items: center;
+        /* O wrapper precisa esticar junto com o layout (tablet/celular) */
+        width: 100%;
     }
 
     .input-icon {
@@ -41,7 +46,9 @@
     }
 
     input {
+        /* Mantém o input fluindo no flex/grid (min-width:0 evita “estouro” em telas pequenas) */
         width: 100%;
+        min-width: 0;
         font-family: var(--font-poppins), sans-serif;
         padding: 12px;
         border: 1px solid var(--details-br);
@@ -57,8 +64,54 @@
 
     input::placeholder {
         font-family: var(--font-poppins), sans-serif;
-        font-size: 18px;
+        font-size: 16px;
         font-weight: 400;
         color: var(--label-txt);
+    }
+}
+
+/* Texto de ajuda/descrição exibido abaixo do input */
+.input-description{
+    margin: 0;
+    /* Fica “grudado” no label, mas com respiro antes do input */
+    margin-top: -4px;
+    margin-bottom: 4px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--label-txt);
+}
+
+/* Responsividade simples: reduz tipografia/padding dos inputs em telas menores */
+@media (max-width: 768px) {
+    .input-group {
+        label {
+            font-size: 16px;
+        }
+
+        input {
+            font-size: 16px;
+            padding: 10px 12px;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .input-group {
+        label {
+            font-size: 15px;
+        }
+
+        .input-icon {
+            font-size: 20px;
+        }
+
+        /* Mantém o espaçamento quando há ícone em telas pequenas */
+        .has-icon.icon-left input {
+            padding-left: 38px;
+        }
+
+        .has-icon.icon-right input {
+            padding-right: 38px;
+        }
     }
 }

@@ -6,9 +6,15 @@
   padding: 24px;
 }
 
+/* Padrão de padding das páginas internas (exceto home) */
+.module-page {
+  margin: 0 auto;
+  padding: clamp(16px, 24px, 32px);
+}
+
 .page-content {
   margin: 0 auto;
-  padding: 24px;
+  padding: clamp(16px, 24px, 32px);
 }
 
 .page-content h1 {
